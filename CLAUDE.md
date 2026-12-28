@@ -11,6 +11,7 @@ This repo is the source for the user's personal Claude Code skills. `install.sh`
 ## Skill format
 
 - The folder name matches `name` in the frontmatter: lowercase letters, digits and single hyphens, 64 characters max.
+- Exception for related skills that should be listed together in the `/` menu: set `name` to `<group>:<skill>` and name the folder `<group>-<skill>`. For example, `skills/research-clarify-idea/` has `name: research:clarify-idea`. Use the folder name for the scenarios file.
 - If Claude should trigger the skill itself, start `description` with "Use when..." and list only the triggers, not the steps.
 - If the skill is manual only, set `disable-model-invocation: true` and make `description` a plain label for the user.
 - Keep `SKILL.md` under 500 lines. Move long material to `references/`, code to `scripts/`, and templates or data to `assets/`, all one level deep.

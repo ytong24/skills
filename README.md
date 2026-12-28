@@ -23,9 +23,17 @@ Rerun `./install.sh` after adding, renaming or deleting a skill.
 
 | Skill | What it does | Runs |
 |---|---|---|
-| _None yet_ | | |
+| [`research:clarify-idea`](skills/research-clarify-idea/SKILL.md) | Turns a rough research idea into a one-page brief: what it is, why it matters, and whether it's new and worth pursuing | manual |
 
 "Runs" is **automatic** if Claude decides when to use the skill, or **manual** if it only runs when I type `/<skill-name>`.
+
+Skills with the same prefix belong together: typing `/research` lists every research skill.
+
+The research skills keep their notes outside this repo, in the folder set by `RESEARCH_DIR`. To set it on a new machine, add this to `~/.claude/settings.json`:
+
+```json
+{ "env": { "RESEARCH_DIR": "/full/path/to/research-notes" } }
+```
 
 ## Layout
 
@@ -42,7 +50,7 @@ Rerun `./install.sh` after adding, renaming or deleting a skill.
 
 ## What a skill looks like
 
-A skill is a folder with a `SKILL.md` inside. The folder name is the skill's name. Everything else is optional:
+A skill is a folder with a `SKILL.md` inside. The folder name is the skill's name, except that a grouped skill such as `research:clarify-idea` lives in `research-clarify-idea/`. Everything else is optional:
 
 ```
 my-skill/
