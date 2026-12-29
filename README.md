@@ -33,8 +33,10 @@ Skills with the same prefix belong together: typing `/research` lists every rese
 The research skills keep their notes outside this repo, in the folder set by `RESEARCH_DIR`. To set it on a new machine, add this to `~/.claude/settings.json`:
 
 ```json
-{ "env": { "RESEARCH_DIR": "/full/path/to/research-notes" } }
+{ "env": { "RESEARCH_DIR": "/full/path/to/research-ideas" } }
 ```
+
+The folder is the private `research-ideas` repository. It has `profile.md`, one brief per idea in `ideas/`, and one page per larger project in `projects/`. A project page says what the project is, where its code is, and how its ideas fit together.
 
 ## Layout
 
@@ -46,7 +48,8 @@ The research skills keep their notes outside this repo, in the folder set by `RE
 │   └── <skill-name>/       one folder per skill, no category folders
 └── tests/
     ├── test-install.sh     tests for install.sh
-    └── scenarios/          prompts used to test each skill: <skill-name>.md
+    ├── scenarios/          prompts used to test each skill: <skill-name>.md
+    └── fixtures/           an invented project and notes that the scenarios use
 ```
 
 ## What a skill looks like

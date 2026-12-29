@@ -16,7 +16,8 @@ The idea, or the name of an existing brief: $ARGUMENTS
 1. Find the research folder with `echo "$RESEARCH_DIR"`. If it's empty, ask where briefs should be saved.
 2. Read `profile.md` there. It has the user's area, thesis direction, venues, and what makes an idea worth pursuing.
 3. Look in `ideas/` and `papers/` for anything related. If the user named an existing brief, continue from its open questions.
-4. Search the web quickly for the closest existing work, so your questions are informed.
+4. Look in `projects/` for the project this idea belongs to, if any. The signs are what the user said, and whether the current folder is the project's code. Say which project you take it to be in your first message, so the user can correct you. If you can't tell whether it belongs to one, ask that first.
+5. Search the web quickly for the closest existing work. Your questions build on it, and your first message shows it.
 
 If the user's message already answers every interview question below, skip the interview: do the full search and write the brief, with any serious problem stated in it.
 
@@ -27,6 +28,10 @@ Ask one question per message. Each message has three labelled parts, in this ord
 1. **What I understood:** the idea so far in one sentence, then the user's last answer in one sentence. Mark your guesses as guesses.
 2. **What is still open:** the one thing to find out next, how it follows from what the user said, and what their answer will decide. If the question needs a finding or an example, put it here, with its link.
 3. **Question:** one complete question, on the last line. It's the only question in the message.
+
+The first message has one more part, between 1 and 2:
+
+- **Closest work so far:** the one or two closest papers or tools from your search. Each gets one line: its name with a link, and what it does. If nothing was close, list the searches you ran.
 
 Keep the message under 200 words. If it doesn't fit, the question is too big, so ask a smaller one first.
 
@@ -49,6 +54,14 @@ When the user isn't sure, ask a smaller question on the same topic, such as one 
 When the user says they don't understand, or answers a different question, ask for the same thing again before you move on. Start fresh, with a concrete example and simpler words, instead of explaining your old sentence.
 
 When the user mentions how to build it, note it for the brief's "How, for later" section and return to the question.
+
+## When the idea is part of a project
+
+A project page, `projects/<name>.md`, describes a larger project that has several ideas. If the idea belongs to one, read its page first. This also applies when the user says it only in the middle of the interview.
+
+- **The page answers questions about the whole project.** Don't ask the user again what it says, such as the project's goal or its rules.
+- **Each topic is about this part.** "Problem" is what goes wrong in the project without this idea. "Today" is what the project does now. "Worth it" is what this idea adds to the project; one part of the project's paper can be enough.
+- **An answer about the whole project** goes in the project page, not into this brief. Note it, tell the user that you will put it there, and go back to the question about this idea.
 
 ## Write clear questions
 
@@ -100,8 +113,9 @@ When the topics are covered, or the user wants to wrap up:
 
 1. Pick a verdict and give the reason in one sentence: **pursue**, **narrow**, **explore first** (a small, time-limited test), or **drop**.
 2. Fill in `${CLAUDE_SKILL_DIR}/assets/idea-brief.md`, on one page. Under Problem, Why it's interesting, Insight and When to stop, write what the user said or confirmed, and mark anything you added with "(suggested)".
-3. Show the brief and ask whether they want to change or add anything.
-4. When they approve it, save it as `$RESEARCH_DIR/ideas/<tag>.md`.
+3. Show the brief and ask whether they want to change or add anything. If the idea is part of a project without a page, also show a draft of the page, made from the project's README and what the user said, and ask about it at the same time.
+4. When they approve it, save it as `$RESEARCH_DIR/ideas/<tag>.md`. If it's part of a project, update the project page too: this idea's row in the Ideas table, the row of every idea that it needs or affects, and any decision about the whole project that the user gave.
+5. List the files you saved or changed, and say that they are not committed. The user commits them.
 
 ## In plan mode
 

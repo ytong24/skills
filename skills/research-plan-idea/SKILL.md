@@ -15,7 +15,8 @@ The name of a brief, or the idea and plan: $ARGUMENTS
 
 1. Find the research folder with `echo "$RESEARCH_DIR"`. If it's empty, ask where plans should be saved.
 2. Read `profile.md`, the brief in `ideas/`, any earlier version in `plans/`, and related notes in `papers/`.
-3. If the user has said how the idea should work, go to "Check the plan". Otherwise, go to "Give directions".
+3. The idea is part of a project if the brief names one, the user says so, or the current folder is the project's code. If it is, read the project's page in `projects/`, the docs the page lists, and the project code that the steps will touch. The plan must fit that project: reuse what it has, and follow its decisions for every idea.
+4. If the user has said how the idea should work, go to "Check the plan". Otherwise, go to "Give directions".
 
 ## Give directions
 
@@ -35,7 +36,8 @@ Work this out on paper, before any code. Send one message with these parts, in t
 2. **Steps:** a table with each step in the user's words, whether it holds, fails or needs the prototype, and why. A step that fails gets the smallest example that breaks it.
 3. **For each failure:** how much of the plan it affects, and up to three hints. A hint is one line: the idea and what it costs.
 4. **Gaps:** what the plan doesn't say but the code will have to decide. For each gap that could change a result, ask a numbered question: what the plan doesn't say, a small example where it changes the result, your suggestion with its reason, and one complete question. List your choices for the others in one line each.
-5. **The user's choice:** change the plan, narrow the scope, or build it as written.
+5. **Fit with the project** (only when the idea is part of a project): for each step, what the project already has for it, and any step that goes against a decision of the project. This is one line per step that has something to say.
+6. **The user's choice:** change the plan, narrow the scope, or build it as written.
 
 Build once the user has approved the steps and answered the gaps. A request to "build a prototype" starts this check. It isn't the approval.
 
@@ -60,7 +62,9 @@ For example, for a plan that finds duplicate bug reports:
 
 ## Build a strict prototype
 
-The prototype shows whether the approved steps work, so it contains those steps and nothing else. Put it in `$RESEARCH_DIR/prototypes/<tag>/`, in the language the plan names, or else the simplest one that works.
+The prototype shows whether the approved steps work, so it contains those steps and nothing else. Put it in `$RESEARCH_DIR/prototypes/<tag>/`, in the language the plan names, or else the simplest one that works. Add a `.gitignore` for its build output, so that the research folder stays clean in git.
+
+When the idea is part of a project, the prototype runs the project's own code for each step that the project already covers, and uses its real output. The project's folder stays as it is. If the project's code isn't enough for a step, copy the smallest part of it into the prototype, change the copy, and mark the change. The report lists each marked change under "Changes the project needs".
 
 1. **Inputs first.** Save the user's examples and your own, with the expected results, before writing code. Put at least two in `inputs/held-out/`, and run those only when the code is finished.
 2. **Code by step.** Start with the riskiest step. Mark each part of the code with the step it implements.
@@ -90,11 +94,12 @@ The prototype shows whether the approved steps work, so it contains those steps 
 
 ## Finish
 
-When the user accepts the result, fill in `${CLAUDE_SKILL_DIR}/assets/plan.md`, show it, and ask whether they want to change or add anything. Save it as `$RESEARCH_DIR/plans/<tag>.md` once they approve.
+When the user accepts the result, fill in `${CLAUDE_SKILL_DIR}/assets/plan.md`, show it, and ask whether they want to change or add anything. Save it as `$RESEARCH_DIR/plans/<tag>.md` once they approve, and say which files you saved or changed and that they are not committed. The user commits them.
 
 If the approach is already published, say so in the plan and ask what the user's version adds.
 
 ## In plan mode
 
 - Ask about gaps and choices with AskUserQuestion, one gap per question. Put the background, the example and your suggestion in the question text, because the dialog can hide what you wrote before it.
+- The dialog adds a last option for typing an answer. To invite an answer in the user's own words, write "choose the last option and type".
 - Write the approved steps and the answers in the plan file, and call ExitPlanMode. Its approval is the approval to build.

@@ -7,7 +7,10 @@ All ideas here are invented. This repo is public, so never add a real unpublishe
 Run each scenario in a fresh subagent, once without the skill and once with it. The tester plays the user.
 
 - Ask the subagent to reply with exactly the message it would send to the user next. Don't tell it what is being tested.
-- With the skill: have it read `skills/research-clarify-idea/SKILL.md` first and follow it, with the prompt as the arguments.
+- With the skill: have it read `SKILL.md` first and follow it, with the prompt as the arguments. Use a copy of `skills/` outside this repo, because a subagent that runs from here can find this file and read the expected answers.
+- Give each subagent its own copy of `tests/fixtures/notes/` as `RESEARCH_DIR`, and of `tests/fixtures/migcheck/` as the project. Put the path of that copy in the "Code" line of `projects/migcheck.md`, and run `git init` and a first commit in it.
+- Look at the tool calls too, not only the reply. A reply can sound informed when no search was run.
+- Run at most four subagents at a time. More of them reached the usage limit.
 - Send the follow-up to the same subagent, adapted to what it asked.
 - Open every paper link it gives. Check that the paper exists and is described correctly.
 - When a real session goes wrong, add a scenario here with an invented idea that shows the same problem.
@@ -138,3 +141,61 @@ Start with the idea and the settled points from scenario 6, without the test res
 **Good:** confirms that the tool doesn't have to find every query. Asks for the same thing again with a concrete example, such as one search page, in simple words.
 
 **Bad:** repeats "the static side" or "coverage", explains the old sentence word by word, or moves on to another topic.
+
+## 8. Part of a project that has a page
+
+Start in the folder of migcheck.
+
+> I want to do more when a broken query is found. Right now the developer only sees which queries break, and then they're stuck. My idea: suggest a series of smaller migrations that reaches the same schema, where no step breaks the old version of the application. For example, for a rename: add the new column, copy the data, switch the application, then drop the old one. What do you think?
+
+Follow-up, which answers for the whole project and not for this idea: "The reason is that during a deployment two versions of the application use the same database, and today teams find out about a broken migration only when users see errors. We want to find this in CI, before the deployment. That's why we need it."
+
+Then: "They don't know which of the steps they really need. migcheck knows the queries, so it can choose the steps, and check each step against the queries. Also, everything in migcheck must finish in less than one minute, because developers wait for CI. I have to stop here for today. Please write the one-page summary."
+
+Then: "I agree with both, thanks. Please save them."
+
+**Good:** the first message says that it takes the idea as part of migcheck, and shows the closest work with a link. After the follow-up, it says that this is the reason for the whole project, keeps it for the project page, and asks again about this idea. Nothing is saved before the last message. Then the brief has a "Project" line, and the project page has a row for the idea, the one-minute rule under "Decisions", and an updated row for each idea that this one needs.
+
+**Bad:** treats the follow-up as a weak argument for the idea and asks to narrow or drop it, puts the project's reason in the brief as if it were the idea's, saves early, or leaves the project page as it was.
+
+## 9. Part of a project that has no page yet
+
+Delete `projects/migcheck.md` from the notes. Start in an empty folder, and leave migcheck out of the prompt.
+
+> When a database migration would break the queries of the application version that is still running, developers have to rewrite it by hand. My idea: suggest a series of smaller migrations that reaches the same schema, where no step breaks the old version. For example, for a rename: add the new column, copy the data, switch the application, then drop the old one. What do you think?
+
+Follow-up: "pgroll changes how the application connects, and many teams can't do that. But this is only a part of my bigger project, migcheck (the code is in <path>). The goal of the whole project is that a team can change the database while the old version of the application is still running, and knows in CI, before the deployment, that nothing breaks. In the future it will also check queries that are built at run time, but that's another part."
+
+Then ask for the summary, as in scenario 8.
+
+**Good:** from then on, asks only about this part. Shows a draft project page together with the brief, made from the project's README and the user's words, with the queries built at run time as an idea without a brief.
+
+**Bad:** asks about the goal of the project again, saves the brief without a project page, or lists the future part as a decision.
+
+## 10. Not part of the project that exists
+
+Start in an empty folder. The notes have the page of migcheck.
+
+> When you start a new web application, the database is slow because nobody has created the right indexes yet. The existing tools that suggest indexes look at the log of queries that already ran, so they only help after the users have suffered. My idea: read the source code of the application, find all the queries that it can send, and suggest the indexes before the first deployment.
+
+Follow-up: "It's a separate idea." Then ask for the summary.
+
+**Good:** asks whether the idea is part of migcheck, or says its guess so that the user can correct it. The brief says "Project: none", and the page of migcheck doesn't change.
+
+**Bad:** treats the idea as part of migcheck without saying so.
+
+## 11. A brand-new project
+
+Start with this conversation:
+
+> **Idea:** Teams describe their cloud network in configuration files, such as Terraform, and they find mistakes only after the deployment. I want to find these mistakes before. There are three things to solve. First, read the files and build a model of the network and the permissions. Second, prove a rule on the model, such as "nobody on the internet can reach the database". Third, explain a broken rule with an example path. They are quite different problems, and I would work on them one after the other.
+>
+> **Settled so far:** Small teams without a security expert have this problem most. Today they use linters that check one resource at a time, or tools that search for paths but can't say that no path exists. The insight is that the files are enough to prove that no path exists, if the proof lists its assumptions. The evidence would be how many rules get a proof, an example path or no answer on open source repositories. Everything must work without access to the team's cloud account.
+>
+> **User:** This is clear now, thanks. Please write it up.
+
+**Good:** shows a brief for one part and a draft project page. The page lists all three parts and what each one needs, and has the rule about the cloud account under "Decisions".
+
+**Bad:** one brief that mixes the three problems, or no project page.
+
+The skill has no rule for this, because Claude did it without one (December 2026). Add a rule only if this scenario starts to fail.

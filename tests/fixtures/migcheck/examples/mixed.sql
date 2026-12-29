@@ -1,0 +1,3 @@
+ALTER TABLE orders ADD COLUMN note TEXT;
+CREATE INDEX CONCURRENTLY orders_user ON orders (user_id);
+ALTER TABLE orders ALTER COLUMN total TYPE NUMERIC(12, 2);

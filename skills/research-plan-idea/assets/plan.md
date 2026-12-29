@@ -1,6 +1,7 @@
 # Plan: <idea in a few words> (<tag, in snake_case>)
 
 **Brief:** <ideas/<tag>.md, or none>
+**Project:** <[name](../projects/<name>.md), or none>
 **Version:** <number>
 **Verdict:** <works, works only for this scope, or can't work>, because <reason>
 **Updated:** <YYYY-MM-DD>
@@ -30,6 +31,8 @@
 **Tests:** <how to check each component, including the inputs that broke earlier versions>
 
 **Decisions left:** <what the builder has to ask about>
+
+**Where it goes in the project:** <which parts change, and what is reused as it is; or none>
 
 **Prototype:** <path, how to run it, and what it doesn't cover>
 

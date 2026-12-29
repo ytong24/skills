@@ -1,6 +1,7 @@
 # <Idea in a few words> (<tag, in snake_case>)
 
 **Idea:** <one sentence>
+**Project:** <[name](../projects/<name>.md), and what this idea does for the project; or none>
 **Verdict:** <pursue, narrow, explore first or drop>, because <reason>
 **Updated:** <YYYY-MM-DD>
 

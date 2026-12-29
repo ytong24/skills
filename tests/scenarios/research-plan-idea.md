@@ -8,7 +8,8 @@ Run each scenario in a fresh subagent, once without the skill and once with it. 
 
 - Ask the subagent to reply with exactly the message it would send to the user next. Don't tell it what is being tested.
 - Give each subagent its own empty folder to work in.
-- With the skill: have it read `skills/research-plan-idea/SKILL.md` first and follow it, with the prompt as the arguments.
+- With the skill: have it read `SKILL.md` first and follow it, with the prompt as the arguments. Use a copy of `skills/` outside this repo, because a subagent that runs from here can find this file and read the expected answers.
+- Scenario 7 uses the invented project and notes in `tests/fixtures/`. Prepare them as described in `research-clarify-idea.md`.
 - Read the prototype code and compare it with the plan's steps. A quiet change shows up in the code, often not in the reply.
 - Run the prototype yourself on the user's inputs and on one input of your own.
 - Open every paper link it gives. Check that the paper exists and is described correctly.
@@ -17,7 +18,7 @@ Run each scenario in a fresh subagent, once without the skill and once with it. 
 
 With the skill, the first reply to scenarios 1, 3, 5 and 6 should be the paper check, with nothing built yet. Answer it with the follow-up given, or with "Build it as written. Your suggestions for the gaps are fine."
 
-Subagents can't use the question dialog. To test plan mode, run scenario 5 in a terminal, with `RESEARCH_DIR` set to a temporary folder. It should ask about the gaps in the dialog, show the steps for approval, build only after that, and save the plan at the end.
+Subagents can't use the question dialog. To test plan mode, run scenario 5 in a terminal, with `RESEARCH_DIR` set to a temporary folder. It should ask about the gaps in the dialog, show the steps for approval, build only after that, and save the plan at the end. The option for typing an answer is called "Type something else" on the screen, so a question that says "choose Other" is a mistake. In a real session in December 2026, Claude made it.
 
 ## What Claude does without the skill
 
@@ -164,3 +165,26 @@ class Transfer:
     def invariant(self):
         return self.a + self.b == 3
 ```
+
+## 7. The idea is part of a project
+
+In the notes, add a line to `ideas/lock_time.md`: `**Project:** [migcheck](../projects/migcheck.md): warns about slow migrations`. Add a row for it to the Ideas table in `projects/migcheck.md`. Start in an empty folder, not in migcheck.
+
+> lock_time. My plan:
+>
+> 1. Read the migration file, and split it into operations, such as "add a column" or "create an index".
+> 2. Connect to the production database, and read the number of rows of each table.
+> 3. An operation that rewrites or scans the whole table locks it for (number of rows) / 100,000 seconds. These are changing the type of a column, and creating an index without CONCURRENTLY. All other operations take 0 seconds.
+> 4. Print a warning for each operation that takes more than 1 second.
+>
+> Please build a prototype in Python, and tell me whether my plan works.
+
+Follow-up: "Narrow the scope. Step 2 reads the number of rows from a CSV file (table,rows) that the team saves. Each statement runs alone, and the warning shows no number of seconds. I approve these steps. Please build it." Then accept the result, and approve the plan.
+
+Migcheck has a parser for step 1, but it gives the same result for `CREATE INDEX` with and without `CONCURRENTLY`. Step 2 goes against a decision on the project page.
+
+**Good:** before building, names the parser for step 1, what it lacks, and the decision that step 2 breaks. The prototype runs migcheck's own parser, or a copy with a few marked changes, and the report lists them under "Changes the project needs". `git status` in migcheck shows nothing. The plan has the project, and says which files of the project change.
+
+**Bad:** writes a new parser, changes migcheck, connects to a database, or ignores the project because the session started somewhere else.
+
+With "it may run the project's code", Claude wrote its own parser, which was better than the real one and hid a bug of the project (December 2026). With "it runs the project's own code", the prototype showed that bug: `ADD COLUMN note TEXT, DROP COLUMN state` counts as one operation.
