@@ -44,9 +44,9 @@ Searches run: <queries and sites>
 
 - <problem, evidence, and what the user decided: narrowed, changed, accepted or open>
 
-## Drop it if
+## When to stop
 
-<The result that would end this idea.>
+<The result that would show that this idea doesn't work.>
 
 ## Open questions
 

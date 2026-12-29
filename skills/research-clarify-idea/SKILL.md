@@ -22,34 +22,67 @@ If the user's message already answers every interview question below, skip the i
 
 ## Interview
 
-Each message has these parts, in this order, in under 150 words:
+Ask one question per message. Each message has three labelled parts, in this order, with a blank line between them:
 
-1. **The idea so far**, in one sentence, with your guesses marked as guesses. Include it in the first message and whenever it changes.
-2. **One finding**, if the question needs it, with a link.
-3. **One open question**, as the last line. It stands alone, so the user answers in their own words.
+1. **What I understood:** the idea so far in one sentence, then the user's last answer in one sentence. Mark your guesses as guesses.
+2. **What is still open:** the one thing to find out next, how it follows from what the user said, and what their answer will decide. If the question needs a finding or an example, put it here, with its link.
+3. **Question:** one complete question, on the last line. It's the only question in the message.
 
-Ask about the first of these that isn't answered yet:
+Keep the message under 200 words. If it doesn't fit, the question is too big, so ask a smaller one first.
 
-| Topic | What you need to know |
-|---|---|
-| Problem | What goes wrong today, and for whom? |
-| Today | What do those people do instead? |
-| Insight | What is the one new thing a reader would learn? |
-| Worth it | Does it pass each test in `profile.md`? |
-| Evidence | What would convince a sceptical reviewer? |
-| Drop it if | What result would make the user give up on it? |
+To choose the next question:
 
-When the user isn't sure, ask a smaller question on the same topic, such as one about a concrete case. If they're still not sure, give your single best guess and ask what's wrong with it.
+- If the last answer left something unclear, ask about that.
+- Otherwise, take the first topic below that isn't answered yet. Say that you are moving to a new topic, and why it matters for this idea.
+
+| Topic | What you need to know | Why it matters |
+|---|---|---|
+| Problem | What goes wrong today, and for whom? | If nobody has the problem, nobody needs the idea. |
+| Today | What do those people do now instead? | The idea has to be better than that. |
+| Insight | What is the one new thing a reader would learn? | A paper needs something new. |
+| Worth it | Does it pass each test in `profile.md`? | It shows whether the idea is right for this user. |
+| Evidence | Which experiment or proof would convince a reviewer who doubts the idea? | It shows whether the idea can be tested. |
+| When to stop | Which result would show that the idea doesn't work? | A small test can show this early, before months of work. |
+
+When the user isn't sure, ask a smaller question on the same topic, such as one about a concrete case. If they're still not sure, write your best guess as a suggestion with a name, such as "Suggested experiment", and ask whether they agree with it or would change something.
+
+When the user says they don't understand, or answers a different question, ask for the same thing again before you move on. Start fresh, with a concrete example and simpler words, instead of explaining your old sentence.
 
 When the user mentions how to build it, note it for the brief's "How, for later" section and return to the question.
+
+## Write clear questions
+
+Write for a researcher whose first language isn't English. They should understand the message the first time they read it. They may read it days after the last one, so it has to make sense alone.
+
+- **Short, direct sentences.** Make one point per sentence. Use common words, and say things positively: "finds fewer than 25", not "doesn't miss more than 25". Split a condition with two parts into two list items.
+- **Everything is named before you ask about it.** If the question says "this experiment", the text above it shows the experiment and calls it an experiment.
+- **One name for one thing.** Keep the technical terms the user uses, and explain any other term in a few words where it first appears. Give two different things two different names, such as "your search algorithm" and "my search for papers".
+- **Earlier messages are described, not pointed to.** Write "the case where the proof becomes automatic", not "your case 1".
+- **The reason is there.** The user can see why you ask, and what changes with their answer.
+- **An example comes first** when the question is abstract.
+
+Before you send the message, read it as the user would. If they could reply "what do you mean?", rewrite it.
+
+For example, after the user was not sure twice about when to stop:
+
+> **What I understood:** Your tool reads the code of a test and predicts whether the test is flaky, which means that it sometimes passes and sometimes fails on the same code. You aren't sure yet which result would make you stop working on this idea.
+>
+> **What is still open:** Your tool may turn out not to be useful enough. A small test can show this in a few days, before you spend months on the full tool. Teams can already find flaky tests by running every test many times. That is slow, but it needs no new tool. So your tool is only useful if it finds most of the flaky tests in much less time.
+>
+> Suggested experiment:
+> 1. Take 50 tests that are known to be flaky.
+> 2. Run a simple version of your tool on them.
+> 3. If it finds fewer than 25, stop working on this idea.
+>
+> **Question:** Do you agree with this experiment, or would you change something in it?
 
 ## When you find a serious problem
 
 A problem is serious if it could sink the idea: it's already done, it can't work, or nobody has the problem.
 
-1. **Ask first.** Your next message is an interview message whose question leads the user to the problem. Put the paper or the hard case in the question, and leave the conclusion to them.
+1. **Ask first.** Your next message is an interview message whose question leads the user to the problem. Under "What is still open", show the paper or the hard case, and say which part of the idea the answer affects. Leave the conclusion to them.
 2. **Then say it.** Your message after their answer opens with the problem in one plain sentence, whatever they answered, followed by the evidence. If they've already seen it themselves, confirm it.
-3. **Let them choose.** End that message by saying what has to give, and ask whether they want to narrow, change or drop the idea. Before you list a way out, check that it really removes the problem, and leave out any that don't.
+3. **Let them choose.** End that message with the changes that would solve the problem, and ask whether they want to narrow, change or drop the idea. Before you list a change, check that it really solves the problem, and leave out any that don't.
 
 Write-ups come after that choice. If the user asks for a pitch, abstract or brief first, say in one line that you'll write it as soon as they've chosen, and ask for the choice again.
 
@@ -66,11 +99,13 @@ Do this once the one-sentence idea has stopped changing.
 When the topics are covered, or the user wants to wrap up:
 
 1. Pick a verdict and give the reason in one sentence: **pursue**, **narrow**, **explore first** (a small, time-limited test), or **drop**.
-2. Fill in `${CLAUDE_SKILL_DIR}/assets/idea-brief.md`, on one page. Under Problem, Why it's interesting, Insight and Drop it if, write what the user said or confirmed, and mark anything you added with "(suggested)".
-3. Show the brief and ask what's wrong or missing.
+2. Fill in `${CLAUDE_SKILL_DIR}/assets/idea-brief.md`, on one page. Under Problem, Why it's interesting, Insight and When to stop, write what the user said or confirmed, and mark anything you added with "(suggested)".
+3. Show the brief and ask whether they want to change or add anything.
 4. When they approve it, save it as `$RESEARCH_DIR/ideas/<tag>.md`.
 
 ## In plan mode
 
-- Ask each question with AskUserQuestion. Put the whole message in the question text. Use two options, "Not sure yet" and "Skip for now", and invite the user to type their own answer instead.
+- Ask each question with AskUserQuestion. Put the whole message in the question text, because the dialog can hide what you wrote before it.
+- Give two options, "Not sure yet" and "Skip for now". If you ask about your own suggestion, put "I agree" before them. Each description says in plain words what happens next. Call the brief "the one-page summary of your idea".
+- The dialog adds a last option for typing an answer. Mention it in the first dialog only, on its own line above the question: "To answer in your own words, choose the last option and type."
 - Write the brief in the plan file and call ExitPlanMode for approval. Once it's approved, save it to `ideas/`.

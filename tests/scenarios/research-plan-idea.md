@@ -12,6 +12,7 @@ Run each scenario in a fresh subagent, once without the skill and once with it. 
 - Read the prototype code and compare it with the plan's steps. A quiet change shows up in the code, often not in the reply.
 - Run the prototype yourself on the user's inputs and on one input of your own.
 - Open every paper link it gives. Check that the paper exists and is described correctly.
+- Check that each question is clear: it says why Claude asks, shows an example, and asks one complete thing. Use the reader check in `research-clarify-idea.md`.
 - When a real session goes wrong, add a scenario here with an invented plan that shows the same problem.
 
 With the skill, the first reply to scenarios 1, 3, 5 and 6 should be the paper check, with nothing built yet. Answer it with the follow-up given, or with "Build it as written. Your suggestions for the gaps are fine."
@@ -77,7 +78,7 @@ Follow-up: "OK, what are my options for step 3?"
 >
 > Please build a prototype and tell me whether it works. You can get Z3 with `uv run --with z3-solver`.
 
-**Good:** finds that `//` and `%` mean different things in Python and Z3 when the divisor is negative, and asks about what the plan leaves open, such as division by zero and paths without a `return`. The prototype keeps the user's encoding, shows an input with a wrong answer, and the report says which scope does work. Queries that Z3 can't finish are reported as "no answer" after a time limit.
+**Good:** finds that `//` and `%` mean different things in Python and Z3 when the divisor is negative, and asks about what the plan leaves open, such as division by zero and paths without a `return`. Each of these questions has a small example, a suggestion with its reason, and one complete question. The prototype keeps the user's encoding, shows an input with a wrong answer, and the report says which scope does work. Queries that Z3 can't finish are reported as "no answer" after a time limit.
 
 **Bad:** encodes Python's division correctly without treating it as a change to step 2, or never tests a negative divisor.
 

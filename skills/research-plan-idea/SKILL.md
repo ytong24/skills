@@ -34,10 +34,29 @@ Work this out on paper, before any code. Send one message with these parts, in t
 1. **Verdict** on the plan as written, in one sentence.
 2. **Steps:** a table with each step in the user's words, whether it holds, fails or needs the prototype, and why. A step that fails gets the smallest example that breaks it.
 3. **For each failure:** how much of the plan it affects, and up to three hints. A hint is one line: the idea and what it costs.
-4. **Gaps:** what the plan doesn't say but the code will have to decide. Ask about the ones that could change a result, with your suggestion. List your choices for the others in one line each.
+4. **Gaps:** what the plan doesn't say but the code will have to decide. For each gap that could change a result, ask a numbered question: what the plan doesn't say, a small example where it changes the result, your suggestion with its reason, and one complete question. List your choices for the others in one line each.
 5. **The user's choice:** change the plan, narrow the scope, or build it as written.
 
 Build once the user has approved the steps and answered the gaps. A request to "build a prototype" starts this check. It isn't the approval.
+
+## Write clear questions
+
+This applies to every question you ask, about gaps, choices or directions. Write for a researcher whose first language isn't English. They should understand each question the first time they read it, without looking at earlier messages.
+
+- **Short, direct sentences.** Make one point per sentence. Use common words, and say things positively: "accepts only positive numbers", not "doesn't accept numbers that aren't positive". Split a condition with two parts into two list items.
+- **Everything is named before you ask about it.** If the question says "this step", the text above it shows the step and calls it a step.
+- **One name for one thing.** Keep the technical terms the user uses, and explain any other term in a few words where it first appears. Give two different things two different names, such as "step 2 of your plan" and "part 2 of my report".
+- **Earlier messages are described, not pointed to.** Write "the input with two equal keys", not "your second example".
+- **The reason is there.** The user can see why you ask, and what changes with their answer.
+- **An example comes first** when the question is abstract.
+
+Before you send the message, read it as the user would. If they could reply "what do you mean?", rewrite it.
+
+For example, for a plan that finds duplicate bug reports:
+
+> **Question 1: reports without a stack trace.** Step 2 compares the stack traces of two bug reports. The plan doesn't say what to do when a report has no stack trace. For example, a user may only write "the app closes when I click Save". If the tool skips these reports, it misses their duplicates. If it compares their text, it needs a second method, which isn't in your plan.
+>
+> I suggest that the first version skips these reports and counts them. The count shows whether a second method is worth building. Do you agree that the first version should skip reports without a stack trace?
 
 ## Build a strict prototype
 
@@ -71,11 +90,11 @@ The prototype shows whether the approved steps work, so it contains those steps 
 
 ## Finish
 
-When the user accepts the result, fill in `${CLAUDE_SKILL_DIR}/assets/plan.md`, show it, and ask what's wrong or missing. Save it as `$RESEARCH_DIR/plans/<tag>.md` once they approve.
+When the user accepts the result, fill in `${CLAUDE_SKILL_DIR}/assets/plan.md`, show it, and ask whether they want to change or add anything. Save it as `$RESEARCH_DIR/plans/<tag>.md` once they approve.
 
 If the approach is already published, say so in the plan and ask what the user's version adds.
 
 ## In plan mode
 
-- Ask about gaps and choices with AskUserQuestion.
+- Ask about gaps and choices with AskUserQuestion, one gap per question. Put the background, the example and your suggestion in the question text, because the dialog can hide what you wrote before it.
 - Write the approved steps and the answers in the plan file, and call ExitPlanMode. Its approval is the approval to build.
