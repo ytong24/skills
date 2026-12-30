@@ -23,8 +23,8 @@ Rerun `./install.sh` after adding, renaming or deleting a skill.
 
 | Skill | What it does | Runs |
 |---|---|---|
-| [`research:clarify-idea`](skills/research-clarify-idea/SKILL.md) | Turns a rough research idea into a one-page brief: what it is, why it matters, and whether it's new and worth pursuing | manual |
-| [`research:plan-idea`](skills/research-plan-idea/SKILL.md) | Works out how to build a research idea: tests my plan with a strict prototype, or gives directions if I don't have one yet | manual |
+| [`research:clarify-idea`](skills/research-clarify-idea/SKILL.md) | Turns a rough research idea into a one-page brief: what it is, why it matters, what it claims, and whether it's new and worth pursuing | manual |
+| [`research:plan-idea`](skills/research-plan-idea/SKILL.md) | Works out how to build a research idea and whether its claims hold: tests my plan with a strict prototype, has a separate agent evaluate it, and improves the plan for up to three rounds. Gives directions if I don't have a plan yet | manual |
 
 "Runs" is **automatic** if Claude decides when to use the skill, or **manual** if it only runs when I type `/<skill-name>`.
 

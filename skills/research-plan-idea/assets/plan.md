@@ -34,25 +34,27 @@
 
 **Where it goes in the project:** <which parts change, and what is reused as it is; or none>
 
-**Prototype:** <path, how to run it, and what it doesn't cover>
+**Prototype:** <path, how to run it, what it doesn't cover, and where its evaluation is>
 
 ## Paper
 
-| Claim | Evidence so far | Still needed |
-|---|---|---|
-| | | |
+| Claim | Test | Result, and version | Supported? | Still needed |
+|---|---|---|---|---|
+| <C1, as in the brief> | <what is measured, compared with what, on which inputs> | <the numbers> | <supported, not supported, or can't tell yet> | <what a reviewer would still ask for> |
+
+**What the paper can say now:** <one sentence for each claim, no stronger than its evidence>
 
 **Closest work:** <title, venue, year, with link: what it does, and what this adds>
 
 **Limitations:** <what a reviewer would raise>
 
-**Evaluation:** <what to measure, on which systems, against what>
+**Evaluation for the paper:** <the tests above on real systems: which systems, and against what>
 
 ## History
 
-| Version | What changed | Why the version before it failed |
-|---|---|---|
-| 1 | First plan | |
+| Version | What changed | Who changed it | Why the version before it failed |
+|---|---|---|---|
+| 1 | First plan | user | |
 
 ## Additions
 

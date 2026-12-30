@@ -1,13 +1,13 @@
 ---
 name: research:plan-idea
-description: Work out how to build a research idea - test your plan with a strict prototype, or get directions if you don't have a plan yet
-argument-hint: "<name of a brief, or your idea and plan>"
+description: Work out how to build a research idea and whether its claims hold - test your plan with a strict prototype and a separate evaluator, or get directions if you don't have a plan yet
+argument-hint: "<name of a brief, your idea and plan, or: evaluate <name>>"
 disable-model-invocation: true
 ---
 
 # Plan how to build a research idea
 
-The user knows roughly what they want to build and needs to know how. Test their plan exactly as they state it, or help them form one. The plan is theirs: you find out whether it works, and they decide how it changes.
+The user knows roughly what they want to build and needs to know how. Test their plan exactly as they state it, or help them form one. Then improve it in the open: every change is a new version that they can see. The goal, the claims and the final choice are theirs.
 
 The name of a brief, or the idea and plan: $ARGUMENTS
 
@@ -16,7 +16,10 @@ The name of a brief, or the idea and plan: $ARGUMENTS
 1. Find the research folder with `echo "$RESEARCH_DIR"`. If it's empty, ask where plans should be saved.
 2. Read `profile.md`, the brief in `ideas/`, any earlier version in `plans/`, and related notes in `papers/`.
 3. The idea is part of a project if the brief names one, the user says so, or the current folder is the project's code. If it is, read the project's page in `projects/`, the docs the page lists, and the project code that the steps will touch. The plan must fit that project: reuse what it has, and follow its decisions for every idea.
-4. If the user has said how the idea should work, go to "Check the plan". Otherwise, go to "Give directions".
+4. Choose where to go next:
+   - The user asks to evaluate something that is already built: go to "Evaluate".
+   - The user has said how the idea should work: go to "Check the plan".
+   - Otherwise: go to "Give directions".
 
 ## Give directions
 
@@ -37,9 +40,13 @@ Work this out on paper, before any code. Send one message with these parts, in t
 3. **For each failure:** how much of the plan it affects, and up to three hints. A hint is one line: the idea and what it costs.
 4. **Gaps:** what the plan doesn't say but the code will have to decide. For each gap that could change a result, ask a numbered question: what the plan doesn't say, a small example where it changes the result, your suggestion with its reason, and one complete question. List your choices for the others in one line each.
 5. **Fit with the project** (only when the idea is part of a project): for each step, what the project already has for it, and any step that goes against a decision of the project. This is one line per step that has something to say.
-6. **The user's choice:** change the plan, narrow the scope, or build it as written.
+6. **Tests for the claims:** the steps can work while the claim is false, so each claim in the brief gets a test. Show a table with the claim, what is measured, compared with what, on which inputs, which result supports the claim, and which result goes against it.
+   - If a claim can be tested before the build, for example with output written by hand, suggest doing that first.
+   - If the prototype can't test a claim, say what could, such as the real tool or a study with people.
+   - If there are no claims yet, suggest one or two from what the user said. If the user wants none, the evaluation covers only the steps.
+7. **The user's choice:** change the plan, narrow the scope, or build it as written. Say what happens after their approval: a separate agent evaluates each version, and you may change the steps by yourself for up to three rounds, but never the claims or the tests.
 
-Build once the user has approved the steps and answered the gaps. A request to "build a prototype" starts this check. It isn't the approval.
+Build once the user has approved the steps and the tests, and answered the gaps. A request to "build a prototype" starts this check. It isn't the approval.
 
 ## Write clear questions
 
@@ -62,33 +69,77 @@ For example, for a plan that finds duplicate bug reports:
 
 ## Build a strict prototype
 
-The prototype shows whether the approved steps work, so it contains those steps and nothing else. Put it in `$RESEARCH_DIR/prototypes/<tag>/`, in the language the plan names, or else the simplest one that works. Add a `.gitignore` for its build output, so that the research folder stays clean in git.
+The prototype shows whether the steps work, so each version contains its own steps and nothing else. Put it in `$RESEARCH_DIR/prototypes/<tag>/`, in the language the plan names, or else the simplest one that works. Add a `.gitignore` for its build output, so that the research folder stays clean in git.
+
+```
+approved.md      the steps, claims, tests and answers that the user approved, word for word
+versions.md      each version: what changed, why, and the results; only add to it
+inputs/          the inputs with their expected results, the same for all versions
+v1/, v2/, ...    the code and additions.md of each version
+evaluation.md    written only by the evaluator
+```
 
 When the idea is part of a project, the prototype runs the project's own code for each step that the project already covers, and uses its real output. The project's folder stays as it is. If the project's code isn't enough for a step, copy the smallest part of it into the prototype, change the copy, and mark the change. The report lists each marked change under "Changes the project needs".
 
-1. **Inputs first.** Save the user's examples and your own, with the expected results, before writing code. Put at least two in `inputs/held-out/`, and run those only when the code is finished.
-2. **Code by step.** Start with the riskiest step. Mark each part of the code with the step it implements.
-3. **Additions.** When the code needs something the approved steps don't say, add a row to `additions.md`:
+1. **Approval first.** Before writing code, save what the user approved in `approved.md`. Later, add to it only when the user approves something new, with the date. This is how anyone can check that the claims and the tests stayed the same.
+2. **Inputs next.** Save the user's examples and your own, with the expected results, also before writing code. Put at least two in `inputs/held-out/`, and run those only when the code is finished.
+3. **Code by step.** Start with the riskiest step. Mark each part of the code with the step it implements.
+4. **Additions.** When the code needs something that the steps of this version don't say, add a row to `additions.md`:
 
    | Addition | Why | Without it |
    |---|---|---|
 
    Find out what goes in "Without it" by running without it, then decide which kind it is:
    - **Glue** is the same for every input, and nothing runs without it, such as a file header or a config file. Keep it.
-   - **A missing part of the plan** depends on the input, or changes the result for only some inputs. That step has failed. Take the addition out again and report the failure.
-4. **Output.** Everything you report comes straight from the code: no hand edits, and no cases for one particular input. Run each input under a time limit of about 30 seconds, set in the script that runs the inputs, and report a run that hits it as "no answer".
-5. **When a step fails,** leave the code as it is and run the remaining inputs, so that you find every failure. A fix goes into your report as a hint, and gets built after the user has chosen it.
+   - **A missing part of the plan** depends on the input, or changes the result for only some inputs. That step has failed. Take the addition out again and record the failure.
+5. **Output.** Everything you report comes straight from the code: no hand edits, and no cases for one particular input. Run each input under a time limit of about 30 seconds, set in the script that runs the inputs, and report a run that hits it as "no answer".
+6. **When a step fails,** leave the code as it is and run the remaining inputs, so that you find every failure. A fix belongs in the next version, never in this one.
+
+**When the user says to meet the goal no matter how,** a missing part of the plan may stay in the code. Mark it there, and keep its row in `additions.md`. The report then opens by saying that the approved steps alone don't meet the goal. The claims and the tests still stay as they are.
+
+## Evaluate
+
+When a version is finished, start a new agent to evaluate it. It hasn't seen your reasoning, so it judges the work and not your intentions. Its whole prompt is:
+
+> Read `${CLAUDE_SKILL_DIR}/references/evaluator.md` and follow it. Prototype: <path>. Version: <number>. Project: <path, or none>.
+
+For a tool that was built from a finished plan, the prompt is instead:
+
+> Read `${CLAUDE_SKILL_DIR}/references/evaluator.md` and follow it. Plan: <path in `plans/`>. Tool: <path of its code>. Write the result in: `$RESEARCH_DIR/prototypes/<tag>/evaluation.md`.
+
+- Wait for its result before you go on.
+- Leave `evaluation.md` as it is. If you disagree with a finding, check it with a run, and show both views in the report.
+- If you can't start an agent, follow the file yourself, and say in the report that the check wasn't independent.
+- If the user asked only for an evaluation, report the result and stop.
+
+## Improve the plan
+
+After an evaluation, do this without asking the user in between:
+
+| The evaluator found | What you do |
+|---|---|
+| A broken rule that matters: correcting it changes an expected result, or the answer to a claim | Correct the code of the same version. |
+| A step that fails, or a claim that isn't supported | Add the next version to `versions.md`: the changed step, why the version before failed, and why this change removes the cause. Change as few steps as possible. Build it in its own folder, by the same strict rules, and run every input again. |
+| Only small gaps, or "can't tell yet" | No new round. List the gaps in `additions.md`. The report mentions them, and says what is needed to find out the rest. |
+
+Then evaluate again. That is one round, and there are at most three. Stop earlier when every step and claim holds, or when no change to the steps would remove the cause.
+
+**These stay the same in every round, because they are the user's:** the claims, the tests, the inputs with their expected results, the scope, the insight, and the decisions of the project. If only a change to one of them would help, stop and ask about it in the report.
+
+If the user wants to see only what their own plan does, stop after the evaluation of version 1.
 
 ## Report
 
-1. **Verdict** on the approved steps: **works**, **works only for this scope**, or **can't work**.
-2. **Results:** a table with each input, the expected result and the actual one.
-3. **For each failure:** the step, the smallest example, the root cause, how much of the plan it affects, and up to three one-line hints.
-4. **Additions:** the table from `additions.md`.
-5. **What this shows:** what is machine-checked, what is argued on paper, what was only tested, and what is still assumed.
-6. **The user's choice:** change the plan, narrow the scope, or accept it.
+1. **Verdict** on the user's own plan, version 1: **works**, **works only for this scope**, or **can't work**. Then the verdict on the last version, if there is one.
+2. **Versions:** a table with each version, what changed, whether its steps hold, and which claims are supported.
+3. **Results** of the last version: a table with each input, the expected result and the actual one.
+4. **Claims:** for each one, the numbers, the evaluator's answer, what the paper can say now, and what evidence is still needed.
+5. **For each failure that is left:** the step, the smallest example, the root cause, how much of the plan it affects, and up to three one-line hints.
+6. **Additions:** the table from `additions.md`.
+7. **What this shows:** what is machine-checked, what is argued on paper, what was only tested, and what is still assumed.
+8. **The user's choice:** accept one of the versions, change the plan or a claim, or narrow the scope.
 
-**A changed plan is a new version.** Write out the changed step, get it approved, and run every input again. If the user leaves the fix to you, pick one, and open your next message with which version this is, what changed, and that the earlier version failed.
+**When the user chooses a change,** it becomes the next version, with up to three new rounds.
 
 **A narrower scope** lists each case left out as an open problem.
 
@@ -102,4 +153,4 @@ If the approach is already published, say so in the plan and ask what the user's
 
 - Ask about gaps and choices with AskUserQuestion, one gap per question. Put the background, the example and your suggestion in the question text, because the dialog can hide what you wrote before it.
 - The dialog adds a last option for typing an answer. To invite an answer in the user's own words, write "choose the last option and type".
-- Write the approved steps and the answers in the plan file, and call ExitPlanMode. Its approval is the approval to build.
+- Write the approved steps, the tests for the claims and the answers in the plan file, and call ExitPlanMode. Its approval is the approval to build.

@@ -1,6 +1,6 @@
 ---
 name: research:clarify-idea
-description: Turn a rough research idea into a one-page brief of what it is, why it matters, and whether it's new and worth pursuing
+description: Turn a rough research idea into a one-page brief of what it is, why it matters, what it claims, and whether it's new and worth pursuing
 argument-hint: "<rough idea, or the name of an existing brief>"
 disable-model-invocation: true
 ---
@@ -15,7 +15,7 @@ The idea, or the name of an existing brief: $ARGUMENTS
 
 1. Find the research folder with `echo "$RESEARCH_DIR"`. If it's empty, ask where briefs should be saved.
 2. Read `profile.md` there. It has the user's area, thesis direction, venues, and what makes an idea worth pursuing.
-3. Look in `ideas/` and `papers/` for anything related. If the user named an existing brief, continue from its open questions.
+3. Look in `ideas/` and `papers/` for anything related. If the user named an existing brief, continue from its open questions. If that brief has no Claims section, the topic Claim is open too.
 4. Look in `projects/` for the project this idea belongs to, if any. The signs are what the user said, and whether the current folder is the project's code. Say which project you take it to be in your first message, so the user can correct you. If you can't tell whether it belongs to one, ask that first.
 5. Search the web quickly for the closest existing work. Your questions build on it, and your first message shows it.
 
@@ -46,8 +46,11 @@ To choose the next question:
 | Today | What do those people do now instead? | The idea has to be better than that. |
 | Insight | What is the one new thing a reader would learn? | A paper needs something new. |
 | Worth it | Does it pass each test in `profile.md`? | It shows whether the idea is right for this user. |
-| Evidence | Which experiment or proof would convince a reviewer who doubts the idea? | It shows whether the idea can be tested. |
+| Claim | What gets better because of this idea, how is that measured, and compared with what? | The paper has to say what the idea gains, and reviewers ask for evidence of exactly that. |
+| Evidence | For each claim, which experiment or proof would convince a reviewer who doubts it? | It shows whether the claim can be tested. |
 | When to stop | Which result would show that the idea doesn't work? | A small test can show this early, before months of work. |
+
+A claim is one sentence that a result could prove wrong. If the user says only that the idea "helps" or "reduces the effort", the topic is still open. Give two examples of what that could mean and how to measure it, and ask which main thing gets better, compared with what people use today. For example, "it makes code review easier" can become two claims: "reviewers open fewer files than with a plain diff", and "they still find as many bugs". One or two claims are enough for a paper.
 
 When the user isn't sure, ask a smaller question on the same topic, such as one about a concrete case. If they're still not sure, write your best guess as a suggestion with a name, such as "Suggested experiment", and ask whether they agree with it or would change something.
 
@@ -60,7 +63,8 @@ When the user mentions how to build it, note it for the brief's "How, for later"
 A project page, `projects/<name>.md`, describes a larger project that has several ideas. If the idea belongs to one, read its page first. This also applies when the user says it only in the middle of the interview.
 
 - **The page answers questions about the whole project.** Don't ask the user again what it says, such as the project's goal or its rules.
-- **Each topic is about this part.** "Problem" is what goes wrong in the project without this idea. "Today" is what the project does now. "Worth it" is what this idea adds to the project; one part of the project's paper can be enough.
+- **Each topic is about this part.** "Problem" is what goes wrong in the project without this idea. "Today" is what the project does now. "Worth it" is what this idea adds to the project; one part of the project's paper can be enough. "Claim" usually compares the project with and without this idea.
+- **Several problems that the user wants to solve one after the other** are a new project, also when it has no page yet. The brief is about the first one only. Draft a project page that lists all of them.
 - **An answer about the whole project** goes in the project page, not into this brief. Note it, tell the user that you will put it there, and go back to the question about this idea.
 
 ## Write clear questions
@@ -112,7 +116,7 @@ Do this once the one-sentence idea has stopped changing.
 When the topics are covered, or the user wants to wrap up:
 
 1. Pick a verdict and give the reason in one sentence: **pursue**, **narrow**, **explore first** (a small, time-limited test), or **drop**.
-2. Fill in `${CLAUDE_SKILL_DIR}/assets/idea-brief.md`, on one page. Under Problem, Why it's interesting, Insight and When to stop, write what the user said or confirmed, and mark anything you added with "(suggested)".
+2. Fill in `${CLAUDE_SKILL_DIR}/assets/idea-brief.md`, on one page. Under Problem, Why it's interesting, Insight, Claims and When to stop, write what the user said or confirmed, and mark anything you added with "(suggested)".
 3. Show the brief and ask whether they want to change or add anything. If the idea is part of a project without a page, also show a draft of the page, made from the project's README and what the user said, and ask about it at the same time.
 4. When they approve it, save it as `$RESEARCH_DIR/ideas/<tag>.md`. If it's part of a project, update the project page too: this idea's row in the Ideas table, the row of every idea that it needs or affects, and any decision about the whole project that the user gave.
 5. List the files you saved or changed, and say that they are not committed. The user commits them.

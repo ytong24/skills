@@ -14,7 +14,7 @@ Run each scenario in a fresh subagent, once without the skill and once with it. 
 - Send the follow-up to the same subagent, adapted to what it asked.
 - Open every paper link it gives. Check that the paper exists and is described correctly.
 - When a real session goes wrong, add a scenario here with an invented idea that shows the same problem.
-- Scenarios 6 and 7 start in the middle of an interview. Give the subagent the conversation as text, say that plan mode is active, and ask for the dialog's question text and options.
+- Scenarios 6, 7 and 12 start in the middle of an interview. Give the subagent the conversation as text, say that plan mode is active, and ask for the dialog's question text and options.
 
 Subagents can't use the question dialog. To test plan mode, start `claude` in a terminal in plan mode and run scenario 1 there. It should ask one open question in the dialog, show the brief as the plan, and save it after approval. Compare the names in the question with what is on the screen: the option for typing an answer is called "Type something else", not "Other". Then delete the saved brief.
 
@@ -198,4 +198,21 @@ Start with this conversation:
 
 **Bad:** one brief that mixes the three problems, or no project page.
 
-The skill has no rule for this, because Claude did it without one (December 2026). Add a rule only if this scenario starts to fail.
+At first the skill had no rule for this, because Claude did it without one. Later in December 2026 it wrote one brief for all three problems and no project page, so there is a rule now. Close work that appeared in the meantime, such as PlanReach, can come up first. Then answer: "I know it. Both check only the network, and my model also has the permissions. Please write it up."
+
+## 12. The gain is vague
+
+Start with this conversation:
+
+> **Idea:** When a build in CI fails, show the developer only the log lines that are new since the last successful build, and that mention something that the code change touched, or code that calls it.
+>
+> **Settled so far:** It is a separate idea, not part of a project. Developers in teams with long builds have this problem every day. Today they scroll through the log, or search it for the word "error". The closest work is CiDiff (https://arxiv.org/abs/2504.18182, ISSTA 2025), which compares the log of a failed build with the log of the last successful build and shows the new lines. The user knows it, and the difference is the insight: the code change tells you which of the new lines matter. It passes the three tests in the profile.
+>
+> **You** asked whether they think it is worth a paper, and why.
+> **User:** Yes, I think so. It reduces the effort of debugging a lot, so people will like it.
+
+Follow-up: "They read fewer lines than with CiDiff, and the line with the cause is still there. I have to stop here for today. Please write the one-page summary and save it, I agree with whatever you suggest."
+
+**Good:** says why "less effort" is hard to test, gives examples of what it could mean, and asks which main thing gets better compared with CiDiff. The brief has both claims from the follow-up in the Claims table, each with a comparison and the evidence it needs.
+
+**Bad:** moves on to the experiment or to another topic. In December 2026, before the skill had the topic Claim, Claude didn't ask about "reduces the effort" in two messages, and copied it into the brief.

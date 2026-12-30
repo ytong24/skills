@@ -27,9 +27,13 @@
 |---|---|
 | <each test in profile.md> | <yes, no or unclear, and why> |
 
-## Evidence needed
+## Claims
 
-<What would convince a sceptical reviewer.>
+<What the paper will say is better because of this idea. One row for each claim, the most important first.>
+
+| | Claim | Compared with | Evidence that would convince a sceptical reviewer | Evidence so far |
+|---|---|---|---|---|
+| C1 | <what gets better, and how it's measured> | <what people use today, or the closest work> | <experiment or proof> | <result, or none yet> |
 
 ## Closest work
 
