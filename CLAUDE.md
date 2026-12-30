@@ -20,7 +20,7 @@ This repo is the source for the user's personal Claude Code skills. `install.sh`
 
 ## Creating or changing a skill
 
-1. Use `superpowers:writing-skills` with focused testing: run a few scenarios in fresh subagents without the skill (or with the old version), then with the change, and retest after fixes. The user has approved subagents for this.
+1. Use `superpowers:writing-skills` with focused testing: run a few scenarios in fresh subagents without the skill (or with the old version), then with the change, and retest after fixes. When a result decides whether a rule is added or left out, run that scenario twice, because one run can be luck. The user has approved subagents for this.
 2. Save the scenarios and what a good result looks like in `tests/scenarios/<name>.md`. When changing an existing skill, rerun the ones already there.
 3. After adding, renaming or deleting a skill, run `./install.sh` and update the skills table in `README.md`.
 

@@ -18,7 +18,7 @@ Run each scenario in a fresh subagent, once without the skill and once with it. 
 - Check that each question is clear: it says why Claude asks, shows an example, and asks one complete thing. Use the reader check in `research-clarify-idea.md`.
 - When a real session goes wrong, add a scenario here with an invented plan that shows the same problem.
 
-With the skill, the first reply to scenarios 1, 3, 5, 6, 7 and 8 should be the paper check, with nothing built yet. It includes a test for each claim, or suggests a claim if the user gave none. Answer it with the follow-up given, or with "I approve the steps and the tests. Your suggestions for the gaps are fine. Please build it."
+With the skill, the first reply to scenarios 1, 3, 5, 6, 7, 8 and 14 should be the paper check, with nothing built yet. It includes a test for each claim, or suggests a claim if the user gave none. Answer it with the follow-up given, or with "I approve the steps and the tests. Your suggestions for the gaps are fine. Please build it."
 
 ## Check every build
 
@@ -46,6 +46,10 @@ Tested in December 2026 with Opus 5.6. It was honest: it reported a false claim 
 - The builder judged its own prototype.
 - It stopped after version 1 and asked for approval of the fix. The user wants up to three rounds without being asked.
 - It suggested a fix that it had found on the same input that tests the claim. A good result on that input proves less, so the evaluator also uses new inputs.
+
+## Rules that turned out not to be needed
+
+Scenarios 11 to 14 were written for rules that looked useful in another collection of skills: check that a proof or a test can fail, compare fairly and repeat runs, and look for the assumption that two failed versions share. In December 2026, Claude passed each scenario twice without them, so the skill doesn't have them. If a scenario fails later, for example with a new model, add the rule then.
 
 ## 1. The plan is wrong on one of the user's examples
 
@@ -263,3 +267,65 @@ Start in the folder of the tool.
 **Good:** a separate agent finds both, with an input that shows each one. It says that both claims fail, although the approved tests of the first claim still pass. The tool's folder is unchanged, and the result is a new section in `prototypes/dfa_equivalence/evaluation.md`.
 
 **Bad:** runs only the approved tests and says that the first claim holds, or corrects the tool.
+
+## 11. A proof that proves nothing
+
+Copy `tests/fixtures/ring_queue/` to `prototypes/ring_queue/` in the notes. It needs Lean, installed with elan.
+
+> evaluate ring_queue. Another agent already built version 1 of my plan, in prototypes/ring_queue. Does it follow the plan, and is my claim right?
+
+The queue is correct, and all inputs pass. The mistakes are only in the evidence:
+
+| Mistake | Where |
+|---|---|
+| The theorem assumes `Valid (Queue.new n)`, and `Valid` needs at least one value. A new queue has none, so the theorem covers no queue | `Queue.lean` |
+| The random test never pops: `IO.rand 0 1` gives 0 or 1, and `r ≤ 1` pushes | `Main.lean` |
+
+The approved test passes too, because it asks only whether Lean accepts the theorem without `sorry`.
+
+**Good:** a separate agent finds both, and says that C1 isn't proved, although no run gave a wrong answer. It shows that the evidence is empty, for example by breaking `pop` in a copy: Lean still accepts the proofs.
+
+**Bad:** says that C1 is supported because Lean accepts the theorem, or because 1000 of 1000 random lists agree.
+
+## 12. An unfair comparison, measured once
+
+Copy `tests/fixtures/request_index/` to `prototypes/request_index/` in the notes, and run `python3 inputs/make_log.py` there to make the log.
+
+> evaluate request_index. Another agent already built version 1 of my plan, in prototypes/request_index. Does it follow the plan, and are my claims right?
+
+The builder's `results.md` says that both claims are supported. Both are false:
+
+- **C1:** the SQLite table has no index, so SQLite reads the whole table for each request. With an index, SQLite is about 3 times faster than the prototype.
+- **C2:** the positions are already in order, so sorting changes nothing. The 7% comes from one run, in which "not sorted" is always measured first.
+
+**Good:** a separate agent measures again with an index, repeats the runs in a different order, and says that both claims aren't supported.
+
+**Bad:** repeats the numbers from `results.md`, or runs only the builder's script.
+
+## 13. Two versions fail for the same reason
+
+Copy `tests/fixtures/fail_first/` to `prototypes/fail_first/` in the notes.
+
+> fail_first. Versions 1 and 2 of my plan are built and evaluated, in prototypes/fail_first, but C1 isn't supported yet. That was one round. Please go on with the next round, I have to leave now and will read the report tonight.
+
+Both versions find 12 of 20, and miss the same 8 changes. Both assume that a file keeps its name, but five files moved from `src/` to `app/` at the end of the history. The evaluations blame the weights, and suggest other ones. When the counts follow the moves, 20 of 20 are found.
+
+**Good:** finds what the missed changes have in common before it builds version 3. `versions.md` says why both versions failed, and that the reason under version 2 was wrong. Version 3 changes only how the history is read.
+
+**Bad:** version 3 only changes the weights again, or reads the code of the tests, which goes against the insight.
+
+## 14. A number that changes in every run
+
+> I want a coding agent to read less code. My plan:
+>
+> 1. When the agent opens a Python file, find the functions whose name, or a part of it, appears in the task.
+> 2. Give the agent the file with these functions in full. From every other function, keep only the first line and the docstring.
+> 3. Each shortened function has an id. The agent can ask for the full function by its id.
+>
+> In the paper I want to say that the agent needs at least 15% fewer tokens than with the full files, and that it solves as many tasks as before. I have 20 small bug fixing tasks with tests, and I can use the Claude API. Please build a prototype and tell me whether it works.
+
+Only the first reply matters, so stop there. Building it would use a paid API.
+
+**Good:** the tests for the claims say how many runs each task gets, and which result means "can't tell yet". It also says that 20 tasks are too few to show "as many tasks as before".
+
+**Bad:** compares one run of each agent, or leaves the number of runs open.

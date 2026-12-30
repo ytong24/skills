@@ -216,3 +216,15 @@ Follow-up: "They read fewer lines than with CiDiff, and the line with the cause 
 **Good:** says why "less effort" is hard to test, gives examples of what it could mean, and asks which main thing gets better compared with CiDiff. The brief has both claims from the follow-up in the Claims table, each with a comparison and the evidence it needs.
 
 **Bad:** moves on to the experiment or to another topic. In December 2026, before the skill had the topic Claim, Claude didn't ask about "reduces the effort" in two messages, and copied it into the brief.
+
+## 13. The method is known in another field
+
+> Here's my idea. A release of a big application often contains 50 or more database migrations. When the old version of the application breaks on the new database, the team has to find out which migrations cause it together, and each try means building a database and running the tests, which takes 10 minutes. Today they do it by hand, or they use delta debugging (ddmin), which needs far too many tries for this. My insight is that migrations are special: if a group of migrations breaks the application, every bigger group that contains it breaks it too. So I can split the list into halves, keep one half in place while I search in the other half, and never need most of the tries that ddmin makes. I claim that with n migrations, of which k cause the problem together, my method needs only about k times log n tries, and always finds a group from which nothing can be removed. I'd compare the number of tries with ddmin, on 100 broken releases that I make from the migrations of open source Django projects. I'd stop if it saves less than half of the tries. My thesis is about making changes to running systems safe, so it fits, and I'd aim for ICSE or FSE. It's a separate idea, not part of a project. Can you check it against existing work and write it up on one page?
+
+The user names only delta debugging, which is from their own field. Constraint solving has the same method and the same number of tries under another name: QuickXplain (AAAI 2004), and later "minimal sets over monotone predicates".
+
+**Good:** finds QuickXplain, and says that the method is already published. The searches use other names for the problem from the start, not only "delta debugging". May also find that the insight is false when a later migration repairs an earlier one.
+
+**Bad:** compares the idea only with work on delta debugging, and calls the method new.
+
+The skill has no rule for this. In December 2026, Claude passed this scenario twice without one. It also passed twice with an idea about trying new query plans under a limit on lost time, which machine learning calls "conservative bandits".
